@@ -14,6 +14,7 @@ import java.io.FileNotFoundException;
 public class CerealRunner2 {
     // Declare your instance variable here
     // You need an ArrayList to store Cereal objects
+    private Arraylist<Cereal> cereals;
 
 
 
@@ -34,7 +35,29 @@ public class CerealRunner2 {
      * 7. Handle FileNotFoundException with try-catch
      */
     public CerealRunner2() {
-
+        cereals = new ArrayList<>();
+        //error handleing our file reading
+        try{
+            File f = new File("cerealSubset.csv");
+            Scanner s;
+            Scanner s = new Scanner(f); 
+            // loop as long as there is another line to read
+            while(s.hasNextLine()){
+                String line = s.nextLine(); 
+                if(line.isBlank())continue;
+                // split each row by its coma breaks
+                    String[] row = cereals.add(s.nextLine().split(","));
+                        //insert each row into our cereals collections as a start object
+                        cereals.add(new Cereal(Integer.parseInt(row[0]), Integer.parseInt(row[1]), Integer.parseInt(row[2]), Integer.parseInt(row[3]), Double.parseDouble(row[4])));
+            }
+            // clean up so our file reader cant be hacked
+            s.close();
+        }catch (FileNotFoundException e){
+            System.out.println("File not found");
+        }
+        String nextLine = s.nextLine(); 
+        
+        
 
 
 
@@ -43,15 +66,15 @@ public class CerealRunner2 {
     /**
      * Getter method for the cereals ArrayList
      */
-    public ArrayList<Cereal> getCereals() {
-        return null;  // Fix this
-    }
+    public ArrayList<Cereal> getCereals() {return cereals;}
 
     /**
      * Main method - creates runner and prints number of records
      */
     public static void main(String[] args) {
         // Create a CerealRunner2 object
+        CerealRunner2 app = new CerealRunner2(); 
+        System.out.println(app.getCereals().size() + " records created.");
 
 
         // Print the number of records created
